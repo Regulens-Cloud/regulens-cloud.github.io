@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReguLens Cloud — Gallery-Grade 4×4 Poster (48"×36" Board)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       REGULENS CLOUD — GALLERY-GRADE EDITORIAL 4x4 POSTER (15 SLIDES + CELL 16)
+       Minimalist Museum Typography · Zero Box-in-Box Clutter · ~30 Words/Slide
+       ========================================================================== */
+    :root {
+      --canvas-bg: #E6E3DC;
+      --slide-bg: #FFFFFF;
+      --alabaster: #F6F3EC;
+      --ink: #121211;
+      --muted: #5C5852;
+      --line: #E5E0D6;
+      --emerald: #064E3B;
+      --emerald-mid: #0C6B52;
+      --emerald-tint: #ECFDF5;
+      --terra: #C2410C;
+      --terra-tint: #FFF5EE;
+      --amber: #B45309;
+      --font-display: 'Bricolage Grotesque', Georgia, serif;
+      --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+      --board-w: 1920px;
+      --board-h: 1440px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--canvas-bg); color: var(--ink);
+      font-family: var(--font-body); font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { text-wrap: balance; }
+    p, div, span { text-wrap: pretty; }
+
+    .edit-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      background: var(--emerald); color: #FFFFFF; font-size: 13px; font-weight: 600;
+      padding: 8px 20px; display: none; justify-content: center;
+    }
+    body.edit-mode .edit-banner { display: flex; }
+
+    .status-toast {
+      position: fixed; top: 16px; right: 20px; z-index: 80;
+      background: var(--ink); color: #FFFFFF; padding: 9px 15px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; transform: translateY(-6px);
+      pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .status-toast.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Viewport */
+    .deck-viewport {
+      position: relative; width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 26px 84px 26px; overflow: hidden;
+    }
+    body.board-mode .deck-viewport {
+      padding: 26px 32px 86px 32px;
+      background: linear-gradient(180deg, #E8E5DE 0%, #D8D3C9 100%);
+    }
+
+    .board-frame-wrap { position: relative; flex-shrink: 0; transform-origin: center center; }
+
+    /* Single Slide Shell */
+    .stage-shell {
+      position: relative; width: var(--slide-w); height: var(--slide-h);
+      background: var(--slide-bg); border-radius: 6px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(18, 18, 17, 0.16);
+    }
+    .poster-slide-slot { position: absolute; inset: 0; pointer-events: none; }
+    .poster-slide-slot.is-active { pointer-events: auto; z-index: 2; }
+    .paper-slide-frame { position: relative; width: 100%; height: 100%; }
+
+    /* ==========================================================================
+       TRUE-TO-SCALE 48" x 36" WHITE BOARD (CLEAN GALLERY PREVIEW — NO CLUTTER)
+       ========================================================================== */
+    body.board-mode .stage-shell {
+      width: var(--board-w); height: var(--board-h);
+      background: #FFFFFF; border: 2px solid #DED9CF; border-radius: 2px;
+      padding: 16px 32px; /* Exact 0.4" top/bot, 0.8" side */
+      display: grid;
+      grid-template-columns: repeat(4, 440px); /* 4 x 11" = 44" */
+      grid-template-rows: repeat(4, 340px);    /* 4 x 8.5" = 34" */
+      column-gap: 32px; row-gap: 16px;
+      overflow: hidden;
+      box-shadow: 0 36px 90px rgba(18, 18, 17, 0.20), 0 4px 16px rgba(18, 18, 17, 0.08);
+    }
+    body.board-mode .poster-slide-slot {
+      position: relative !important; inset: auto !important;
+      width: 440px; height: 340px; background: #FFFFFF;
+      border: 1px solid #E4E0D8;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(18, 18, 17, 0.08);
+      pointer-events: auto !important; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    body.board-mode .poster-slide-slot:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(6, 78, 59, 0.22), 0 0 0 3px var(--emerald);
+      z-index: 6;
+    }
+    body.board-mode .paper-slide-frame {
+      width: 420px; height: 236.25px; position: relative; overflow: hidden;
+    }
+    body.board-mode section.slide {
+      position: absolute !important; top: 0; left: 0;
+      opacity: 1 !important; pointer-events: none !important;
+      transform: scale(0.328125) !important; transform-origin: top left !important;
+    }
+
+    /* Trimmed 16:9 Cards Toggle (Ultra-Clean Edge-to-Edge Look!) */
+    body.board-mode.trimmed-mode .stage-shell {
+      padding: 107.5px 60px;
+      grid-template-columns: repeat(4, 420px);
+      grid-template-rows: repeat(4, 236.25px);
+      column-gap: 40px; row-gap: 93.3px;
+    }
+    body.board-mode.trimmed-mode .poster-slide-slot {
+      width: 420px; height: 236.25px; border: none;
+      box-shadow: 0 8px 22px rgba(18, 18, 17, 0.14);
+    }
+
+    /* ==========================================================================
+       SLIDE BASE — CRISP WHITE EDITORIAL CANVAS (ZERO BOX-IN-BOX NOISE)
+       ========================================================================== */
+    section.slide {
+      position: absolute; inset: 0; width: var(--slide-w); height: var(--slide-h);
+      background: var(--slide-bg); padding: 40px 56px 36px 56px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; overflow: hidden;
+    }
+    section.slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+
+    /* Minimal Top Bar (Panels 02–14) */
+    .m-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 2px solid var(--line); flex-shrink: 0;
+    }
+    .m-sec {
+      font-size: 20px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--emerald);
+    }
+    .m-num {
+      font-family: var(--font-display); font-size: 28px; font-weight: 800;
+      color: var(--ink); line-height: 1;
+    }
+    .m-title {
+      font-family: var(--font-display); font-size: 52px; font-weight: 800;
+      line-height: 1.04; letter-spacing: -0.032em; color: var(--ink);
+      margin-top: 22px; margin-bottom: 20px; flex-shrink: 0;
+    }
+    .m-main {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+    }
+    .m-foot {
+      margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--line);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-shrink: 0;
+    }
+    .m-sw { font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.24; }
+    .m-sw strong { color: var(--emerald); font-weight: 800; }
+    .m-src { font-size: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* ==========================================================================
+       HERO & CLOSER SLIDES (PANELS 01 & 15 — DEEP IRISH EMERALD ANCHORS)
+       ========================================================================== */
+    section.slide--hero {
+      background: var(--emerald); color: #FAF9F6; padding: 40px 56px 34px 56px;
+    }
+    .h-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1.5px solid rgba(250, 249, 246, 0.22); flex-shrink: 0;
+    }
+    .h-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .h-wm { font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+    .h-wm span { color: #A7F3D0; font-weight: 600; }
+    .h-num { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: #A7F3D0; }
+    .h-body {
+      display: grid; grid-template-columns: 1fr 270px; gap: 40px; align-items: center;
+      flex: 1; min-height: 0; padding: 12px 0;
+    }
+    .h-left { display: flex; flex-direction: column; gap: 22px; }
+    .h-eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 0.12em; color: #FDBA74; }
+    .h-title {
+      font-family: var(--font-display); font-size: 66px; font-weight: 800;
+      line-height: 1.02; letter-spacing: -0.035em; color: #FFFFFF;
+    }
+    .h-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      padding-top: 20px; border-top: 1.5px solid rgba(250, 249, 246, 0.24);
+    }
+    .h-sv { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: #FFFFFF; line-height: 1.05; }
+    .h-sl { font-size: 19px; font-weight: 600; color: #A7F3D0; margin-top: 4px; }
+    .h-qr-panel {
+      background: #FFFFFF; color: var(--ink); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+    }
+    .qr-box { width: 196px; height: 196px; background: #FFFFFF; }
+    .qr-box--lg { width: 164px; height: 164px; flex-shrink: 0; background: #FFFFFF; padding: 6px; border-radius: 10px; border: 1.5px solid var(--line); }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .h-qr-lbl { font-family: var(--font-display); font-size: 25px; font-weight: 800; color: var(--emerald); }
+    .h-qr-sub { font-size: 17px; font-weight: 600; color: var(--muted); }
+    .h-foot {
+      padding-top: 14px; border-top: 1.5px solid rgba(250, 249, 246, 0.22);
+      display: flex; justify-content: space-between; font-size: 19px; font-weight: 600; color: #D1FAE5; flex-shrink: 0;
+    }
+
+    /* Panel 02 & 14: Open 3-Column Editorial Typography */
+    .col3-open { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: stretch; }
+    .open-item {
+      border-top: 6px solid var(--ink); padding-top: 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .open-item--em { border-top-color: var(--emerald); }
+    .open-tag { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .open-item--em .open-tag { color: var(--emerald); }
+    .open-big { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1.05; color: var(--ink); }
+    .open-item--em .open-big { color: var(--emerald); }
+    .open-txt { font-size: 26px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+    /* Panel 03: Two Giant Stats + Strip */
+    .big-stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 28px; }
+    .bs-block { display: flex; flex-direction: column; gap: 8px; }
+    .bs-block--div { border-left: 2px solid var(--line); padding-left: 40px; }
+    .bs-num { font-family: var(--font-display); font-size: 118px; font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; color: var(--emerald); }
+    .bs-cap { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .accent-strip { padding: 18px 24px; border-radius: 10px; font-size: 24px; font-weight: 600; color: var(--ink); }
+    .accent-strip--terra { background: var(--terra-tint); border-left: 7px solid var(--terra); }
+    .accent-strip--terra strong { color: var(--terra); }
+
+    /* Panel 04: Clean 4-Row Entry Mode List */
+    .clean-list { display: flex; flex-direction: column; gap: 14px; }
+    .cl-row {
+      display: grid; grid-template-columns: 44px 310px 1fr; gap: 18px; align-items: center;
+      padding: 18px 24px; border-radius: 12px; background: var(--alabaster);
+    }
+    .cl-row--win { background: var(--emerald); color: #FFFFFF; }
+    .cl-x { font-size: 28px; font-weight: 800; color: var(--terra); text-align: center; }
+    .cl-ok { font-size: 30px; font-weight: 800; color: #A7F3D0; text-align: center; }
+    .cl-name { font-family: var(--font-display); font-size: 28px; font-weight: 800; }
+    .cl-why { font-size: 24px; font-weight: 600; color: var(--muted); }
+    .cl-row--win .cl-why { color: #ECFDF5; }
+
+    /* Panel 05: Quad Open Numbers */
+    .quad-open { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; }
+    .qo-cell { border-left: 7px solid var(--emerald); padding-left: 24px; }
+    .qo-num { font-family: var(--font-display); font-size: 56px; font-weight: 800; color: var(--emerald); line-height: 1; }
+    .qo-txt { font-size: 26px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+
+    /* Panel 06 & 08: Map & Bold Horizontal Bars */
+    .split-map { display: grid; grid-template-columns: 310px 1fr; gap: 44px; align-items: center; height: 100%; }
+    .bar-list { display: flex; flex-direction: column; gap: 26px; width: 100%; }
+    .bar-list--compact { gap: 16px; }
+    .bar-list--compact .bl-item { gap: 6px; }
+    .bar-list--compact .bl-lbl { font-size: 24px; }
+    .bar-list--compact .bl-val { font-size: 26px; }
+    .bar-list--compact .bl-track { height: 22px; }
+    .bl-item { display: flex; flex-direction: column; gap: 10px; }
+    .bl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .bl-lbl { font-family: var(--font-display); font-size: 27px; font-weight: 800; color: var(--ink); }
+    .bl-val { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .bl-item--hero .bl-lbl, .bl-item--hero .bl-val { color: var(--emerald); }
+    .bl-track { width: 100%; height: 28px; background: var(--alabaster); border-radius: 7px; overflow: hidden; }
+    .bl-fill { height: 100%; border-radius: 7px; }
+
+    /* Panel 07: Target Buyer */
+    .buy-split { display: grid; grid-template-columns: 46% 54%; gap: 44px; align-items: center; }
+    .buy-hero { border-right: 2px solid var(--line); padding-right: 36px; display: flex; flex-direction: column; gap: 12px; }
+    .buy-num { font-family: var(--font-display); font-size: 98px; font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; color: var(--emerald); }
+    .buy-cap { font-size: 27px; font-weight: 700; color: var(--ink); }
+    .buy-funnel { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--emerald); background: var(--emerald-tint); padding: 12px 18px; border-radius: 10px; margin-top: 8px; }
+    .buy-leads { display: flex; flex-direction: column; gap: 18px; }
+    .leads-kicker { font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .leads-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+    .l-chip { font-family: var(--font-display); font-size: 27px; font-weight: 800; color: var(--ink); background: var(--alabaster); padding: 12px 20px; border-radius: 10px; }
+    .l-chip--net { background: var(--emerald-tint); color: var(--emerald); }
+    .leads-note { font-size: 22px; font-weight: 700; color: var(--terra); }
+
+    /* Panel 08: Competition Split */
+    .comp-split { display: grid; grid-template-columns: 60% 40%; gap: 38px; align-items: center; }
+    .osano-callout {
+      background: var(--terra-tint); border-left: 7px solid var(--terra);
+      border-radius: 0 14px 14px 0; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .oc-q { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--terra); line-height: 1.1; }
+    .oc-a { font-size: 25px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+
+    /* Panel 09: FULL-BLEED SIGNATURE HARD LEGAL WALL */
+    section.slide--wall {
+      padding: 0; display: grid; grid-template-columns: 52% 48%;
+    }
+    .wall-left {
+      background: #FFFFFF; padding: 40px 48px 36px 56px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wall-right {
+      background: var(--terra-tint); border-left: 6px dashed var(--terra);
+      padding: 40px 56px 36px 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .w-top { display: flex; align-items: center; }
+    .w-title { font-family: var(--font-display); font-size: 56px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; color: var(--ink); }
+    .w-title--terra { color: var(--terra); }
+    .w-checks { display: flex; flex-direction: column; gap: 22px; }
+    .wc-row { display: flex; align-items: center; gap: 18px; font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--ink); }
+    .wc-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
+    .wc-ok { width: 32px; height: 32px; border-radius: 50%; background: var(--emerald); color: #FFFFFF; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .w-badge { display: inline-flex; width: fit-content; background: var(--terra); color: #FFFFFF; font-size: 18px; font-weight: 800; letter-spacing: 0.1em; padding: 7px 18px; border-radius: 999px; }
+    .w-desc { font-size: 27px; font-weight: 600; color: var(--ink); line-height: 1.32; }
+    .w-foot { font-size: 21px; font-weight: 600; color: var(--muted); padding-top: 14px; border-top: 2px solid var(--line); }
+    .w-foot strong { color: var(--emerald); }
+    .w-foot--terra { color: var(--terra); border-top-color: #F2C6AE; font-weight: 700; }
+
+    /* Panel 10: Operations */
+    .ops-top { margin-bottom: 34px; }
+    .ops-bar-label { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+    .ops-seg { height: 64px; border-radius: 12px; overflow: hidden; display: flex; }
+    .ops-build { width: 71%; background: var(--emerald); color: #FFFFFF; font-family: var(--font-display); font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .ops-qa { width: 29%; background: var(--terra); color: #FFFFFF; font-family: var(--font-display); font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .ops-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .ok-cell { border-top: 5px solid var(--emerald); padding-top: 16px; }
+    .ok-num { font-family: var(--font-display); font-size: 48px; font-weight: 800; color: var(--emerald); line-height: 1; }
+    .ok-lbl { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 8px; line-height: 1.25; }
+
+    /* Panel 11: Environment 2-Column Clean Table */
+    .env-grid { display: flex; flex-direction: column; }
+    .env-row {
+      display: grid; grid-template-columns: 40% 60%; gap: 28px; align-items: center;
+      padding: 18px 8px; border-bottom: 1.5px solid var(--line);
+    }
+    .env-row:last-child { border-bottom: none; }
+    .env-head { padding: 0 8px 12px 8px; border-bottom: 3px solid var(--emerald); font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); }
+    .ef { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--ink); }
+    .er { font-size: 25px; font-weight: 600; color: var(--emerald); }
+
+    /* Panel 13: Money Split */
+    .money-split { display: grid; grid-template-columns: 64% 36%; gap: 36px; align-items: center; height: 100%; }
+    .money-facts { display: flex; flex-direction: column; gap: 26px; border-left: 2px solid var(--line); padding-left: 32px; }
+    .mf-num { font-family: var(--font-display); font-size: 56px; font-weight: 800; color: var(--emerald); line-height: 1; }
+    .mf-block--terra .mf-num { color: var(--terra); }
+    .mf-txt { font-size: 23px; font-weight: 600; color: var(--ink); margin-top: 6px; line-height: 1.25; }
+
+    /* Panel 15: Emerald Close */
+    .c-body { display: flex; flex-direction: column; justify-content: center; gap: 20px; flex: 1; min-height: 0; }
+    .c-title { font-family: var(--font-display); font-size: 54px; font-weight: 800; line-height: 1.03; letter-spacing: -0.03em; color: #FFFFFF; }
+    .c-ask { font-size: 26px; font-weight: 600; color: #D1FAE5; line-height: 1.3; }
+    .c-ask strong { color: #FFFFFF; }
+    .c-gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 6px; }
+    .cg { background: #FFFFFF; color: var(--ink); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; border-top: 7px solid var(--emerald-mid); }
+    .cg--pause { border-top-color: var(--amber); }
+    .cg--stop { border-top-color: var(--terra); }
+    .cg strong { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--emerald); }
+    .cg--pause strong { color: var(--amber); }
+    .cg--stop strong { color: var(--terra); }
+    .cg span { font-size: 22px; font-weight: 600; line-height: 1.25; }
+
+    /* Cell 16: Warm Alabaster Companion */
+    section.slide--c16 { background: var(--alabaster); }
+    .p16-brand { display: inline-flex; align-items: center; gap: 10px; }
+    .c16-split { display: grid; grid-template-columns: 48% 52%; gap: 36px; flex: 1; min-height: 0; padding-top: 22px; align-items: center; }
+    .c16-qrs { display: flex; flex-direction: column; gap: 26px; }
+    .c16-qr-item { display: flex; align-items: center; gap: 22px; }
+    .c16-qt { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--ink); }
+    .c16-qs { font-size: 22px; font-weight: 600; color: var(--emerald); margin-top: 4px; }
+    .c16-srcs { border-left: 2px solid #D8D2C6; padding-left: 34px; display: flex; flex-direction: column; gap: 18px; }
+    .c16-sh { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--emerald); }
+    .c16-list { font-size: 20.5px; font-weight: 500; color: var(--muted); line-height: 1.48; }
+    .c16-list strong { color: var(--ink); font-weight: 700; }
+    .c16-team { font-size: 21px; font-weight: 600; color: var(--ink); padding-top: 14px; border-top: 2px solid #D8D2C6; line-height: 1.35; }
+
+    /* Inline Edit Outlines */
+    body.edit-mode .editable { outline: 2px dashed rgba(6, 78, 59, 0.5); outline-offset: 2px; border-radius: 4px; cursor: text; }
+    body.edit-mode section.slide--hero .editable { outline-color: rgba(255, 255, 255, 0.65); }
+
+    /* Floating Bottom Dock */
+    .presenter-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+      display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: #141413; color: #FAF9F6; box-shadow: 0 14px 36px rgba(18, 18, 17, 0.28);
+      user-select: none; max-width: calc(100vw - 24px);
+    }
+    .dock-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: #FAF9F6;
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease;
+    }
+    .dock-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+    .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dock-btn--active { background: var(--emerald); color: #FFFFFF; }
+    .dock-btn--board-only { display: none; border-color: rgba(255, 255, 255, 0.22); }
+    body.board-mode .dock-btn--board-only { display: inline-flex; }
+    .dock-btn--download { background: #FFFFFF; color: #141413; }
+    .dock-btn--print { background: var(--emerald); color: #FFFFFF; }
+    .dock-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+    .dock-counter { font-size: 12.5px; font-weight: 700; padding: 0 7px; min-width: 66px; text-align: center; }
+
+    /* PRINT: 16 EXACT FULL-PAGE 16:9 LANDSCAPE SHEETS */
+    @page { size: 13.333in 7.5in; margin: 0; }
+    @media print {
+      html, body { width: auto !important; height: auto !important; overflow: visible !important; background: #FFFFFF !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print, .presenter-dock, .edit-banner, .status-toast { display: none !important; }
+      .deck-viewport { display: block !important; padding: 0 !important; background: none !important; }
+      .board-frame-wrap { transform: none !important; width: 1280px !important; }
+      .stage-shell { display: block !important; width: 1280px !important; height: auto !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
+      .poster-slide-slot { position: relative !important; width: 1280px !important; height: 720px !important; border: none !important; box-shadow: none !important; transform: none !important; page-break-after: always !important; break-after: page !important; }
+      .poster-slide-slot:last-child { page-break-after: auto !important; break-after: auto !important; }
+      .paper-slide-frame { width: 1280px !important; height: 720px !important; }
+      section.slide { position: relative !important; opacity: 1 !important; transform: none !important; width: 1280px !important; height: 720px !important; }
+      .editable { outline: none !important; }
+    }
+
+    /* Clean Chrome Headless Export Mode (?export=1) */
+    html.export-mode, body.export-mode { width: 1280px !important; height: 720px !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: #FFFFFF !important; }
+    body.export-mode .no-print, body.export-mode .presenter-dock, body.export-mode .edit-banner, body.export-mode .status-toast { display: none !important; }
+    body.export-mode .deck-viewport { width: 1280px !important; height: 720px !important; padding: 0 !important; display: block !important; background: #FFFFFF !important; }
+    body.export-mode .board-frame-wrap, body.export-mode .stage-shell { transform: none !important; width: 1280px !important; height: 720px !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  </style>
+</head>
+<body class="board-mode trimmed-mode">
+
+  <div class="edit-banner no-print">
+    <span>Edit Mode: Click any text to edit, then click Download HTML.</span>
+  </div>
+  <div id="statusToast" class="status-toast no-print"></div>
+
+  <main class="deck-viewport" id="deckViewport">
+    <div class="board-frame-wrap" id="boardFrameWrap">
+      <div class="stage-shell" id="stageShell">
+        <div class="poster-slide-slot is-active" data-slot="01">
+          <div class="paper-slide-frame">
+            <section class="slide slide--hero is-active" data-slide="01" data-title="01 · Hook">
+              <header class="h-top">
+                <div class="h-brand"><svg width="44" height="44" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.2 21.6H20.9C23.7 21.6 26 19.3 26 16.4C26 13.8 24.1 11.6 21.6 11.2C20.9 7.6 17.8 5 14 5C10.5 5 7.6 7.3 6.7 10.5C4.0 10.9 2 13.3 2 16.1C2 19.2 4.3 21.6 7.2 21.6Z" fill="#FAF9F6"/><circle cx="14.1" cy="14.8" r="4.6" fill="#064E3B"/><circle cx="14.1" cy="14.8" r="2.35" stroke="#FDBA74" stroke-width="1.9" fill="none"/></svg><div class="h-wm editable">ReguLens <span>Cloud</span></div></div>
+                <span class="h-num">01</span>
+              </header>
+              <div class="h-body">
+                <div class="h-left">
+                  <div class="h-eyebrow editable">IRELAND MARKET ENTRY · TEAM 7</div>
+                  <h1 class="h-title editable">Privacy &amp; AI Proof for U.S. Software Selling Into Europe</h1>
+                  <div class="h-stats">
+                    <div><div class="h-sv editable">Cork, Ireland</div><div class="h-sl editable">Tech Hub</div></div>
+                    <div><div class="h-sv editable">€27,600/yr</div><div class="h-sl editable">Test Price</div></div>
+                    <div><div class="h-sv editable">€350,000</div><div class="h-sl editable">Proposed Seed</div></div>
+                  </div>
+                </div>
+                <div class="h-qr-panel">
+                  <div class="qr-box" data-qr-url="https://regulens-cloud.github.io/"></div>
+                  <div class="h-qr-lbl editable">Scan Live Site</div>
+                  <div class="h-qr-sub editable">regulens-cloud.github.io</div>
+                </div>
+              </div>
+              <footer class="h-foot">
+                <span class="editable">Bianka Bukovics · Justin Loretz · Alexandria Marchesini · Gabriella Rinaldi</span>
+                <span class="editable">CORE 3810 · Seton Hall · Fall 2026</span>
+              </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="02">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="02" data-title="02 · Overview">
+              <header class="m-top">
+              <span class="m-sec">Row 1 · Overview</span>
+              <span class="m-num">02</span>
+            </header>
+              <h2 class="m-title editable">One Flat €27,600 Tool for Recurring EU Privacy &amp; AI Proof</h2>
+              <div class="m-main">
+                <div class="col3-open">
+                  <div class="open-item">
+                    <div class="open-tag">01 · Problem</div>
+                    <div class="open-big editable">Stuck in the Middle</div>
+                    <p class="open-txt editable">Entry tools gate AI; multi-module enterprise suites run $30K–$300K+.</p>
+                  </div>
+                  <div class="open-item open-item--em">
+                    <div class="open-tag">02 · Solution</div>
+                    <div class="open-big editable">Automated Proof</div>
+                    <p class="open-txt editable">Proposed Irish-hosted scans flag gaps; outside counsel handles law.</p>
+                  </div>
+                  <div class="open-item">
+                    <div class="open-tag">03 · Discipline</div>
+                    <div class="open-big editable">Test Before Scale</div>
+                    <p class="open-txt editable">2 Cork engineers until 9 full-year clients and €65K cash clear.</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Testable €27.6K price, clean legal wall, cash-gated growth.</div>
+              <div class="m-src editable">ReguLens Base Plan (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="03">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="03" data-title="03 · Opportunity">
+              <header class="m-top">
+              <span class="m-sec">Row 1 · Opportunity</span>
+              <span class="m-num">03</span>
+            </header>
+              <h2 class="m-title editable">EU Buyers Stall Deals Over Privacy and AI Proof</h2>
+              <div class="m-main">
+                <div class="big-stats-2">
+                  <div class="bs-block">
+                    <div class="bs-num editable">93%</div>
+                    <div class="bs-cap editable">Plan to direct more resources to privacy or governance (2 yrs)</div>
+                  </div>
+                  <div class="bs-block bs-block--div">
+                    <div class="bs-num editable">81%</div>
+                    <div class="bs-cap editable">Reported greater data localization demand as AI grew</div>
+                  </div>
+                </div>
+                <div class="accent-strip accent-strip--terra editable">
+                  <strong>Buyer Evidence Status:</strong> 5 EU-hosting U.S. firms screened (0 contacted); price stress-tested via 5-model AI buyer audit.
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Strong market context; Month 1–5 paid pilot tests actual EU deal demand.</div>
+              <div class="m-src editable">Cisco (2026); EU AI Act Art. 50</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="04">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="04" data-title="04 · Company &amp; Fit">
+              <header class="m-top">
+              <span class="m-sec">Row 1 · Entry Mode</span>
+              <span class="m-num">04</span>
+            </header>
+              <h2 class="m-title editable">A Wholly Owned Irish LTD Beats Export, Licensing, or a JV</h2>
+              <div class="m-main">
+                <div class="clean-list">
+                  <div class="cl-row"><span class="cl-x">✗</span><span class="cl-name editable">U.S. Export</span><span class="cl-why editable">No Irish staff, tax access, or local EU buyer trust</span></div>
+                  <div class="cl-row"><span class="cl-x">✗</span><span class="cl-name editable">Licensing</span><span class="cl-why editable">Risks leaking software code and rule quality</span></div>
+                  <div class="cl-row"><span class="cl-x">✗</span><span class="cl-name editable">Joint Venture</span><span class="cl-why editable">Consulting fees clash with flat SaaS pricing</span></div>
+                  <div class="cl-row cl-row--win"><span class="cl-ok">✓</span><span class="cl-name editable">Proposed Irish Subsidiary</span><span class="cl-why editable">100% owned LTD · 12.5% tax · U.S. parent holds €350K seed treasury</span></div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Full ownership protects code and pricing while building European trust.</div>
+              <div class="m-src editable">CRO; Revenue Ireland (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="05">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="05" data-title="05 · Where: Country">
+              <header class="m-top">
+              <span class="m-sec">Row 2 · Country</span>
+              <span class="m-num">05</span>
+            </header>
+              <h2 class="m-title editable">Ireland Pairs EU Access, English Operations, and 12.5% Tax</h2>
+              <div class="m-main">
+                <div class="quad-open">
+                  <div class="qo-cell"><div class="qo-num editable">English</div><div class="qo-txt editable">English-language operations in an EU member state</div></div>
+                  <div class="qo-cell"><div class="qo-num editable">12.5%</div><div class="qo-txt editable">SME tax (+35% R&amp;D upside)</div></div>
+                  <div class="qo-cell"><div class="qo-num editable">AWS Dublin</div><div class="qo-txt editable">Proposed 100% Ireland data hosting</div></div>
+                  <div class="qo-cell"><div class="qo-num editable">5 Hours</div><div class="qo-txt editable">Daily U.S.–Ireland work overlap</div></div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Language, EU hosting, tax clarity, and U.S. time zones align in one country.</div>
+              <div class="m-src editable">Revenue Ireland; AWS (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="06">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="06" data-title="06 · Where: City">
+              <header class="m-top">
+              <span class="m-sec">Row 2 · City</span>
+              <span class="m-num">06</span>
+            </header>
+              <h2 class="m-title editable">Cork Cuts 5-Eng Payroll &amp; Premises 21% vs. Dublin</h2>
+              <div class="m-main">
+                <div class="split-map">
+                  <svg viewBox="0 0 250 295" style="height:100%; max-height:365px;" role="img" aria-label="Ireland map: Cork Hub, Dublin Desk, Galway">
+                    <path d="M135,14 L182,30 L206,62 L200,108 L218,148 L208,196 L174,246 L124,276 L62,268 L36,232 L48,184 L28,140 L52,90 L86,46 Z" fill="#ECFDF5" stroke="#064E3B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <line x1="108" y1="236" x2="184" y2="142" stroke="#064E3B" stroke-width="3" stroke-dasharray="6 5"/>
+                    <circle cx="68" cy="144" r="7" fill="#9A958E"/>
+                    <text x="68" y="125" text-anchor="middle" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">Galway</text>
+                    <circle cx="184" cy="142" r="8" fill="#141413"/>
+                    <text x="176" y="123" text-anchor="middle" fill="#141413" font-family="Instrument Sans, sans-serif" font-size="19" font-weight="800">Dublin</text>
+                    <circle cx="108" cy="236" r="12" fill="#064E3B" stroke="#FFFFFF" stroke-width="3"/>
+                    <text x="114" y="270" text-anchor="middle" fill="#064E3B" font-family="Bricolage Grotesque, serif" font-size="24" font-weight="800">Cork ★</text>
+                  </svg>
+                  <div class="bar-list">
+                    <div class="bl-item">
+                      <div class="bl-top"><span class="bl-lbl editable">Dublin · Adviser Contact Point</span><span class="bl-val editable">€442K / yr</span></div>
+                      <div class="bl-track"><div class="bl-fill" style="width:100%; background:#C9C3B8;"></div></div>
+                    </div>
+                    <div class="bl-item bl-item--hero">
+                      <div class="bl-top"><span class="bl-lbl editable">Cork · Engineering Hub (Cyber Talent Pool)</span><span class="bl-val editable">€350K (−21%)</span></div>
+                      <div class="bl-track" style="background:#D2EDE3;"><div class="bl-fill" style="width:79%; background:#064E3B;"></div></div>
+                    </div>
+                    <div class="bl-item">
+                      <div class="bl-top"><span class="bl-lbl editable">Galway · Medtech Hub (Smaller Cyber Pool)</span><span class="bl-val editable">€331K / yr</span></div>
+                      <div class="bl-track"><div class="bl-fill" style="width:75%; background:#D6D2CA;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Cork beats Dublin on 5-eng cost (−21%) and beats Galway on cyber talent.</div>
+              <div class="m-src editable">CBRE; C&amp;W; ComReg (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="07">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="07" data-title="07 · Who Buys">
+              <header class="m-top">
+              <span class="m-sec">Row 2 · Target Buyer</span>
+              <span class="m-num">07</span>
+            </header>
+              <h2 class="m-title editable">Mid-Sized U.S. Software Firms Selling Into Europe</h2>
+              <div class="m-main">
+                <div class="buy-split">
+                  <div class="buy-hero">
+                    <div class="buy-num editable">50–250</div>
+                    <div class="buy-cap editable">Staff · Active EU Deal Stalls</div>
+                    <div class="buy-funnel editable">Planned: 25 Demos → 10 Letters → 8 Y1</div>
+                  </div>
+                  <div class="buy-leads">
+                    <div class="leads-kicker editable">5 Screened Leads (0 Contacted)</div>
+                    <div class="leads-chips">
+                      <span class="l-chip editable">Cal.com</span>
+                      <span class="l-chip editable">Honeycomb</span>
+                      <span class="l-chip editable">Fireflies.ai</span>
+                      <span class="l-chip editable">Customer.io</span>
+                      <span class="l-chip editable">XBOW</span>
+                      <span class="l-chip l-chip--net editable">+ IAPP NJ</span>
+                    </div>
+                    <div class="leads-note editable">IAPP NJ is an intro route; price stress-tested via 5-model AI audit.</div>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Public EU hosting flags leads; M5 funds wait for verified pilot letters.</div>
+              <div class="m-src editable">Public EU Hosting Pages (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="08">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="08" data-title="08 · Competition">
+              <header class="m-top">
+              <span class="m-sec">Row 2 · Competition</span>
+              <span class="m-num">08</span>
+            </header>
+              <h2 class="m-title editable">Testing €27,600 Against Consent, Mid-Market &amp; Enterprise Rivals</h2>
+              <div class="m-main">
+                <div class="comp-split">
+                  <div class="bar-list bar-list--compact">
+                    <div class="bl-item">
+                      <div class="bl-top"><span class="bl-lbl editable">Osano Plus (Consent Plan)</span><span class="bl-val editable">$2,388/yr ($199/mo)</span></div>
+                      <div class="bl-track"><div class="bl-fill" style="width:8%; background:#B5B0A6;"></div></div>
+                    </div>
+                    <div class="bl-item">
+                      <div class="bl-top"><span class="bl-lbl editable">Vanta Customer Trust (Adjacent)</span><span class="bl-val editable">$22,250/yr</span></div>
+                      <div class="bl-track"><div class="bl-fill" style="width:20%; background:#9A958E;"></div></div>
+                    </div>
+                    <div class="bl-item bl-item--hero">
+                      <div class="bl-top"><span class="bl-lbl editable">ReguLens Cloud (Test Price)</span><span class="bl-val editable">€27,600 ($30K)</span></div>
+                      <div class="bl-track" style="background:#D2EDE3;"><div class="bl-fill" style="width:28%; background:#064E3B;"></div></div>
+                    </div>
+                    <div class="bl-item">
+                      <div class="bl-top"><span class="bl-lbl editable">Multi-Module Enterprise Suites</span><span class="bl-val editable">$30K–$300K+</span></div>
+                      <div class="bl-track"><div class="bl-fill" style="width:100%; background:#C2410C;"></div></div>
+                    </div>
+                  </div>
+                  <div class="osano-callout">
+                    <div class="oc-q editable">"Why pay €27,600 vs. $199/mo?"</div>
+                    <p class="oc-a editable">Osano also offers AI risk tools. Our pilot tests if buyers pay for reusable engineering evidence in recurring EU reviews.</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Mid-market rivals exist; €3K–€5K paid pilots test if EU deal speed earns €27.6K.</div>
+              <div class="m-src editable">Osano; Vanta AWS; Vendr; DataGrail (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="09">
+          <div class="paper-slide-frame">
+            <section class="slide slide--wall" data-slide="09" data-title="09 · The Offer">
+              <div class="wall-left">
+                <div class="w-top"><span class="m-sec">Row 3 · The Offer</span></div>
+                <h2 class="w-title editable">Software Flags the Gaps.</h2>
+                <div class="w-checks">
+                  <div class="wc-row"><span class="wc-dot"></span><span class="editable">Website tracking gaps flagged</span></div>
+                  <div class="wc-row"><span class="wc-dot"></span><span class="editable">AI chatbot notices checked</span></div>
+                  <div class="wc-row"><span class="wc-ok">✓</span><span class="editable">Dated evidence exported for reviewers</span></div>
+                </div>
+                <div class="w-foot editable"><strong>Rule-based (€0 GenAI API)</strong> · Proposed AWS Dublin hosting</div>
+              </div>
+              <div class="wall-right">
+                <div class="w-top" style="justify-content:flex-end;"><span class="m-num" style="color:#C2410C;">09</span></div>
+                <div class="w-badge editable">HARD LEGAL WALL</div>
+                <h2 class="w-title w-title--terra editable">Dublin Lawyers Own the Law.</h2>
+                <p class="w-desc editable">Outside counsel advises on legal questions. We budget €14,000/yr for rule reviews, pending engagement.</p>
+                <div class="w-foot w-foot--terra editable">Protects ReguLens from legal liability</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="10">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="10" data-title="10 · How It Runs">
+              <header class="m-top">
+              <span class="m-sec">Row 3 · Operations</span>
+              <span class="m-num">10</span>
+            </header>
+              <h2 class="m-title editable">Two Cork Engineers Build in 1,173 Hours on ≥€500/Mo Cloud</h2>
+              <div class="m-main">
+                <div class="ops-top">
+                  <div class="ops-bar-label">
+                    <span class="editable">Months 1–4 (2 Engineers): <strong>1,173 Planned Hours Total</strong></span>
+                    <span class="editable" style="color:#C2410C;">Includes 343h security, QA, rework &amp; buffer</span>
+                  </div>
+                  <div class="ops-seg">
+                    <div class="ops-build editable">830h Core Work (71%)</div>
+                    <div class="ops-qa editable">343h QA/Rework (29%)</div>
+                  </div>
+                </div>
+                <div class="ops-kpis">
+                  <div class="ok-cell"><div class="ok-num editable">≥€500/mo</div><div class="ok-lbl editable">Cloud floor (€0 GenAI; track usage)</div></div>
+                  <div class="ok-cell"><div class="ok-num editable">20 Fixtures</div><div class="ok-lbl editable">Release test: provenance &amp; version</div></div>
+                  <div class="ok-cell"><div class="ok-num editable">€27,434</div><div class="ok-lbl editable">Net rev/client (80% web / 20% AWS)</div></div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> 343 QA hours inside 1,173h and 20 fixture checks gate beta release.</div>
+              <div class="m-src editable">AWS Lightsail; Morgan McKinley (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="11">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="11" data-title="11 · Environment">
+              <header class="m-top">
+              <span class="m-sec">Row 3 · Environment</span>
+              <span class="m-num">11</span>
+            </header>
+              <h2 class="m-title editable">Ireland's Rules, Wages, and Grid Shape Every Choice</h2>
+              <div class="m-main">
+                <div class="env-grid">
+                  <div class="env-row env-head"><span>Ireland Factor</span><span>Our Direct Response</span></div>
+                  <div class="env-row"><span class="ef editable">Strict EU Privacy &amp; AI Law</span><span class="er editable">Hard Legal Wall + €14K/yr budgeted counsel review (pending)</span></div>
+                  <div class="env-row"><span class="ef editable">Dublin Wage &amp; Rent Inflation</span><span class="er editable">Cork hub (−21% 5-eng payroll/space) + Dublin adviser contact</span></div>
+                  <div class="env-row"><span class="ef editable">Dublin Power Grid Strain</span><span class="er editable">€0 GenAI inference budget; track compute &amp; storage on AWS</span></div>
+                  <div class="env-row"><span class="ef editable">Irish Right-to-Disconnect Law</span><span class="er editable">Fixed 5-hr daily overlap + 1,173-hr build cap</span></div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Every Irish constraint is built into our site, tech, and ethics plan.</div>
+              <div class="m-src editable">EU AI Act; CBRE; Irish Labor Law</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="12">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="12" data-title="12 · Risks">
+              <header class="m-top">
+              <span class="m-sec">Row 3 · Stress Tests</span>
+              <span class="m-num">12</span>
+            </header>
+              <h2 class="m-title editable">Base + 8 Cases Clear €65K; Combined Downside Hits M7</h2>
+              <div class="m-main">
+                <svg viewBox="0 0 1120 330" style="width:100%; height:100%; max-height:355px;" role="img" aria-label="Cash floor bars: M12 Base €247K, M4 Low €121K, Zero-Sales M6 €82K vs €65K floor">
+                  <!-- Reserve Shaded Band (€0..€65K; x=260..440) -->
+                  <rect x="260" y="36" width="180" height="238" fill="#FFF4ED"/>
+                  <line x1="440" y1="24" x2="440" y2="282" stroke="#C2410C" stroke-width="4" stroke-dasharray="9 7"/>
+                  <text x="440" y="18" text-anchor="middle" fill="#C2410C" font-family="Instrument Sans, sans-serif" font-size="20" font-weight="800">€65,000 PROTECTED FLOOR</text>
+
+                  <!-- Bar 1: M12 Base (€247K -> w=684) -->
+                  <text x="242" y="96" text-anchor="end" fill="#141413" font-family="Instrument Sans, sans-serif" font-size="25" font-weight="700">Month 12 Base</text>
+                  <rect x="260" y="56" width="684" height="58" rx="8" fill="#064E3B"/>
+                  <text x="962" y="96" fill="#064E3B" font-family="Bricolage Grotesque, serif" font-size="34" font-weight="800">€247K</text>
+
+                  <!-- Bar 2: M4 Low (€121K -> w=335) -->
+                  <text x="242" y="176" text-anchor="end" fill="#141413" font-family="Instrument Sans, sans-serif" font-size="25" font-weight="700">Month 4 Low</text>
+                  <rect x="260" y="136" width="335" height="58" rx="8" fill="#0C6B52"/>
+                  <text x="614" y="176" fill="#0C6B52" font-family="Bricolage Grotesque, serif" font-size="34" font-weight="800">€121K</text>
+
+                  <!-- Bar 3: Zero-Sales M6 (€82K -> w=227) -->
+                  <text x="242" y="256" text-anchor="end" fill="#B45309" font-family="Instrument Sans, sans-serif" font-size="23" font-weight="700">T1 Only + €0 Sales</text>
+                  <rect x="260" y="216" width="226" height="58" rx="8" fill="#B45309"/>
+                  <text x="504" y="256" fill="#B45309" font-family="Bricolage Grotesque, serif" font-size="31" font-weight="800">M6 €81.6K → M7 €61.9K</text>
+
+                  <!-- Crisp dashed line on top -->
+                  <line x1="440" y1="36" x2="440" y2="282" stroke="#C2410C" stroke-width="3.5" stroke-dasharray="8 6"/>
+                  <text x="440" y="314" text-anchor="middle" fill="#C2410C" font-family="Instrument Sans, sans-serif" font-size="20" font-weight="800">€65K</text>
+                  <text x="814" y="314" text-anchor="middle" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="20" font-weight="700">€200K</text>
+                </svg>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Management must revise hiring &amp; spend before M7 if sales &amp; T2 slip.</div>
+              <div class="m-src editable">Workbook (1 Base + 8 Cases)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="13">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="13" data-title="13 · Money">
+              <header class="m-top">
+              <span class="m-sec">Row 4 · Money</span>
+              <span class="m-num">13</span>
+            </header>
+              <h2 class="m-title editable">Year 1 Is Pre-Break-Even; Cash Stays Above €65K</h2>
+              <div class="m-main">
+                <div class="money-split">
+                  <svg viewBox="0 0 700 340" style="width:100%; height:100%; max-height:355px;" role="img" aria-label="Year 1 cash curve from CSV: M1 €180,267, M4 Low €121,069, M5 €171,336 (+€70K), M12 €247,327">
+                    <defs><linearGradient id="mArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#064E3B" stop-opacity="0.22"/><stop offset="100%" stop-color="#064E3B" stop-opacity="0.01"/></linearGradient></defs>
+                    <line x1="76" y1="286" x2="660" y2="286" stroke="#C9C3B8" stroke-width="2"/>
+                    <line x1="76" y1="198" x2="660" y2="198" stroke="#EFECE6" stroke-width="1.5"/>
+                    <line x1="76" y1="110" x2="660" y2="110" stroke="#EFECE6" stroke-width="1.5"/>
+                    <line x1="76" y1="22"  x2="660" y2="22"  stroke="#EFECE6" stroke-width="1.5"/>
+                    <text x="64" y="292" text-anchor="end" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">€0</text>
+                    <text x="64" y="204" text-anchor="end" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">€100K</text>
+                    <text x="64" y="116" text-anchor="end" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">€200K</text>
+                    <text x="64" y="28"  text-anchor="end" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">€300K</text>
+
+                    <!-- €65K Floor (y=228.8) -->
+                    <rect x="76" y="229" width="584" height="57" fill="#FFF4ED"/>
+                    <line x1="76" y1="229" x2="660" y2="229" stroke="#C2410C" stroke-width="3.2" stroke-dasharray="8 6"/>
+                    <text x="652" y="264" text-anchor="end" fill="#C2410C" font-family="Instrument Sans, sans-serif" font-size="19" font-weight="800">€65K FLOOR</text>
+
+                    <!-- Exact CSV Curve (M1 €180,267 -> M4 €121,069 -> M5 €171,336 -> M12 €247,327) -->
+                    <path d="M88.0,127.4 L139.0,144.7 L190.0,162.1 L241.0,179.5 L292.0,135.2 L343.0,133.2 L394.0,126.4 L445.0,119.6 L496.0,112.8 L547.0,86.6 L598.0,75.1 L649.0,68.4 L649.0,286 L88.0,286 Z" fill="url(#mArea)"/>
+                    <polyline points="88.0,127.4 139.0,144.7 190.0,162.1 241.0,179.5 292.0,135.2 343.0,133.2 394.0,126.4 445.0,119.6 496.0,112.8 547.0,86.6 598.0,75.1 649.0,68.4" fill="none" stroke="#064E3B" stroke-width="5" stroke-linejoin="round"/>
+                    <circle cx="88.0" cy="127.4" r="6.5" fill="#064E3B" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="241.0" cy="179.5" r="8" fill="#C2410C" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <circle cx="292.0" cy="135.2" r="7" fill="#064E3B" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="649.0" cy="68.4" r="9" fill="#064E3B" stroke="#FFFFFF" stroke-width="2.5"/>
+
+                    <!-- Labels -->
+                    <text x="88" y="108" text-anchor="start" fill="#141413" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="800">M1: €180K</text>
+                    <text x="241" y="64" text-anchor="middle" fill="#C2410C" font-family="Bricolage Grotesque, serif" font-size="24" font-weight="800">M4 Low: €121K</text>
+                    <line x1="241" y1="74" x2="241" y2="169" stroke="#C2410C" stroke-width="2"/>
+                    <text x="310" y="114" text-anchor="start" fill="#064E3B" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="800">M5: €171K</text>
+                    <text x="649" y="42" text-anchor="end" fill="#064E3B" font-family="Bricolage Grotesque, serif" font-size="28" font-weight="800">M12: €247K</text>
+
+                    <text x="88"  y="318" text-anchor="middle" fill="#57534E" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="700">M1</text>
+                    <text x="241" y="318" text-anchor="middle" fill="#C2410C" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="800">M4</text>
+                    <text x="292" y="318" text-anchor="middle" fill="#064E3B" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="800">M5 (+€70K)</text>
+                    <text x="649" y="318" text-anchor="middle" fill="#064E3B" font-family="Instrument Sans, sans-serif" font-size="18" font-weight="800">M12</text>
+                  </svg>
+                  <div class="money-facts">
+                    <div class="mf-block">
+                      <div class="mf-num editable">8 vs. 9</div>
+                      <div class="mf-txt editable">Y1 forecasts 8 activations (M6+); 9 full-year clients cover 2-eng costs.</div>
+                    </div>
+                    <div class="mf-block mf-block--terra">
+                      <div class="mf-num editable">€149.5K</div>
+                      <div class="mf-txt editable">Service owed on advance billings (Y1 earned €71.3K; loss −€251K).</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Each hire requires measured workload and both 6-month cash tests above €65K.</div>
+              <div class="m-src editable">36-Month Model · R&amp;D Excluded</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="14">
+          <div class="paper-slide-frame">
+            <section class="slide" data-slide="14" data-title="14 · Impact &amp; Ethics">
+              <header class="m-top">
+              <span class="m-sec">Row 4 · Impact & Ethics</span>
+              <span class="m-num">14</span>
+            </header>
+              <h2 class="m-title editable">Proposed Cork Tech Jobs With Light Cloud Footprint</h2>
+              <div class="m-main">
+                <div class="col3-open">
+                  <div class="open-item open-item--em">
+                    <div class="open-tag">Proposed Jobs</div>
+                    <div class="open-big editable">2–4 Cork Roles</div>
+                    <p class="open-txt editable">Base finishes Y3 at 4 engineers (5 in scale case); €65.4K pay.</p>
+                  </div>
+                  <div class="open-item">
+                    <div class="open-tag">Cloud Footprint</div>
+                    <div class="open-big editable">€0 GenAI Budget</div>
+                    <p class="open-txt editable">Rule-based MVP; track compute &amp; storage as clients join.</p>
+                  </div>
+                  <div class="open-item">
+                    <div class="open-tag">Work Ethics</div>
+                    <div class="open-big editable">5-Hr Overlap</div>
+                    <p class="open-txt editable">Irish Right-to-Disconnect; zero unpaid off-hours support.</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="m-foot">
+              <div class="m-sw editable"><strong>So what:</strong> Proposed Cork roles &amp; light rule-based compute align growth with local norms.</div>
+              <div class="m-src editable">Irish Working Time Act (2026)</div>
+            </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="15">
+          <div class="paper-slide-frame">
+            <section class="slide slide--hero slide--close" data-slide="15" data-title="15 · Recommend">
+              <header class="h-top">
+                <div class="h-brand"><svg width="36" height="36" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.2 21.6H20.9C23.7 21.6 26 19.3 26 16.4C26 13.8 24.1 11.6 21.6 11.2C20.9 7.6 17.8 5 14 5C10.5 5 7.6 7.3 6.7 10.5C4.0 10.9 2 13.3 2 16.1C2 19.2 4.3 21.6 7.2 21.6Z" fill="#FAF9F6"/><circle cx="14.1" cy="14.8" r="4.6" fill="#064E3B"/><circle cx="14.1" cy="14.8" r="2.35" stroke="#FDBA74" stroke-width="1.9" fill="none"/></svg><div class="h-wm" style="font-size:26px;">ReguLens <span>Cloud</span></div></div>
+                <span class="h-num">15</span>
+              </header>
+              <div class="c-body">
+                <div class="h-eyebrow editable">FINAL RECOMMENDATION</div>
+                <h2 class="c-title editable">Invest €350,000 in Two Tranches: €280K Now, €70K at Month 5</h2>
+                <p class="c-ask editable">We ask you to invest €350,000: <strong>€280,000 to start</strong> and <strong>€70,000 in Month 5</strong>, once beta passes testing, independent counsel reviews the rules, and we verify buyer letters for the proposed paid pilot (€3K–€5K).</p>
+                <div class="c-gates">
+                  <div class="cg cg--go"><strong class="editable">GO</strong><span class="editable">Testing + counsel review + verified pilot letters pass</span></div>
+                  <div class="cg cg--pause"><strong class="editable">PAUSE</strong><span class="editable">Management revises hiring &amp; spend if cash nears €65K</span></div>
+                  <div class="cg cg--stop"><strong class="editable">STOP</strong><span class="editable">Pivot price or scope if buyers reject €27,600 pilot</span></div>
+                </div>
+              </div>
+              <footer class="h-foot">
+                <span class="editable"><strong>Held Back:</strong> No 5-engineer hires · No legal consulting</span>
+                <span class="editable">Team 7 · CORE 3810</span>
+              </footer>
+            </section>
+          </div>
+        </div>
+
+        <div class="poster-slide-slot" data-slot="16">
+          <div class="paper-slide-frame">
+            <section class="slide slide--c16" data-slide="16" data-title="16 · QRs &amp; Sources">
+              <header class="m-top">
+                <div class="p16-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.2 21.6H20.9C23.7 21.6 26 19.3 26 16.4C26 13.8 24.1 11.6 21.6 11.2C20.9 7.6 17.8 5 14 5C10.5 5 7.6 7.3 6.7 10.5C4.0 10.9 2 13.3 2 16.1C2 19.2 4.3 21.6 7.2 21.6Z" fill="#064E3B"/><circle cx="14.1" cy="14.8" r="4.6" fill="#FFFFFF"/><circle cx="14.1" cy="14.8" r="2.35" stroke="#C2410C" stroke-width="1.9" fill="none"/></svg><span class="m-sec" style="color:#141413;">Try Live &amp; Sources</span></div>
+                <span class="m-num" style="color:#57534E;">16</span>
+              </header>
+              <div class="c16-split">
+                <div class="c16-qrs">
+                  <div class="c16-qr-item">
+                    <div class="qr-box qr-box--lg" data-qr-url="https://regulens-cloud.github.io/"></div>
+                    <div><div class="c16-qt editable">Live Product Site</div><div class="c16-qs editable">Run a sample scan</div></div>
+                  </div>
+                  <div class="c16-qr-item">
+                    <div class="qr-box qr-box--lg" data-qr-url="https://regulens-cloud.github.io/deck.html?present=1"></div>
+                    <div><div class="c16-qt editable">Interactive Deck</div><div class="c16-qs editable">Break-even slider &amp; backup</div></div>
+                  </div>
+                </div>
+                <div class="c16-srcs">
+                  <div class="c16-sh editable">Key Sources</div>
+                  <p class="c16-list editable">
+                    <strong>AWS (2026)</strong> Lightsail &amp; Marketplace · <strong>CBRE &amp; C&amp;W (2026)</strong> Dublin/Cork Rents · <strong>Cisco (2026)</strong> Privacy Benchmark · <strong>ComReg, CRO &amp; Revenue Ireland (2026)</strong> · <strong>EU AI Act (2024; Omnibus 2026/1744)</strong> &amp; Irish DPC · <strong>Morgan McKinley &amp; Indeed (2026)</strong> Cork Pay · <strong>Osano, Vanta AWS, Google CMP, Vendr, DataGrail &amp; Maguire McErlean (2026)</strong>.
+                  </p>
+                  <div class="c16-team editable">
+                    <strong>Team 7:</strong> B. Bukovics · J. Loretz · A. Marchesini · G. Rinaldi<br/>
+                    Seton Hall University · Stillman School of Business
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="presenter-dock no-print" aria-label="Poster Controls">
+    <button type="button" class="dock-btn" id="prevBtn">&larr; Prev</button>
+    <div class="dock-counter" id="dockCounter">48"×36"</div>
+    <button type="button" class="dock-btn" id="nextBtn">Next &rarr;</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn dock-btn--active" id="boardBtn">Single Slide</button>
+    <button type="button" class="dock-btn dock-btn--board-only dock-btn--active" id="trimBtn">Full Letter Paper</button>
+    <button type="button" class="dock-btn" id="editBtn">Edit Text</button>
+    <button type="button" class="dock-btn dock-btn--download" id="downloadBtn">Download HTML</button>
+    <button type="button" class="dock-btn dock-btn--print" id="printBtn">Print 16 Pages / PDF</button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+      const SLIDE_W = 1280, SLIDE_H = 720, BOARD_W = 1920, BOARD_H = 1440;
+      const viewportEl = document.getElementById('deckViewport');
+      const wrapEl = document.getElementById('boardFrameWrap');
+      const slots = Array.from(document.querySelectorAll('.poster-slide-slot'));
+      const slides = Array.from(document.querySelectorAll('section.slide'));
+      const counterEl = document.getElementById('dockCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const boardBtn = document.getElementById('boardBtn');
+      const trimBtn = document.getElementById('trimBtn');
+      const editBtn = document.getElementById('editBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const printBtn = document.getElementById('printBtn');
+      const toastEl = document.getElementById('statusToast');
+
+      const params = new URLSearchParams(window.location.search);
+      const isExport = params.get('export') === '1';
+
+      let currentIndex = 0;
+      let isBoard = !isExport;
+      let isTrimmed = true;
+      let isEdit = false;
+      let toastTimer = null;
+
+      if (isExport) {
+        document.documentElement.classList.add('export-mode');
+        document.body.classList.add('export-mode');
+        document.body.classList.remove('board-mode', 'trimmed-mode', 'edit-mode');
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2200);
+      }
+
+      function scaleStage() {
+        if (isExport) { wrapEl.style.transform = 'none'; return; }
+        const cs = window.getComputedStyle(viewportEl);
+        const availW = Math.max(300, viewportEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+        const availH = Math.max(200, viewportEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+        const targetW = isBoard ? BOARD_W : SLIDE_W;
+        const targetH = isBoard ? BOARD_H : SLIDE_H;
+        const scale = Math.min(availW / targetW, availH / targetH, isBoard ? 1.0 : 1.35);
+        wrapEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
+      function updateUI() {
+        document.body.classList.toggle('board-mode', isBoard);
+        document.body.classList.toggle('trimmed-mode', isBoard && isTrimmed);
+        boardBtn.classList.toggle('dock-btn--active', isBoard);
+        boardBtn.textContent = isBoard ? 'Single Slide' : '48"×36" Board';
+        trimBtn.classList.toggle('dock-btn--active', isTrimmed);
+        trimBtn.textContent = isTrimmed ? 'Show Letter Paper' : 'Trimmed 16:9';
+        if (isBoard) {
+          counterEl.textContent = '48"×36"';
+          prevBtn.disabled = false;
+          nextBtn.disabled = false;
+        } else {
+          counterEl.textContent = (currentIndex === 15) ? 'Cell 16' : (pad2(currentIndex + 1) + ' / 15');
+          prevBtn.disabled = currentIndex === 0;
+          nextBtn.disabled = currentIndex === slides.length - 1;
+        }
+        requestAnimationFrame(scaleStage);
+      }
+
+      function goToSlide(idx, toSingle) {
+        currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
+        slots.forEach(function (sl, i) { sl.classList.toggle('is-active', i === currentIndex); });
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === currentIndex); });
+        if (toSingle) isBoard = false;
+        try { history.replaceState(null, '', '#slide-' + pad2(currentIndex + 1)); } catch (_) {}
+        updateUI();
+      }
+
+      function setEditMode(on) {
+        if (on && isBoard) isBoard = false;
+        isEdit = on;
+        document.body.classList.toggle('edit-mode', on);
+        editBtn.classList.toggle('dock-btn--active', on);
+        editBtn.textContent = on ? 'Done Editing' : 'Edit Text';
+        document.querySelectorAll('.editable').forEach(function (el) {
+          el.setAttribute('contenteditable', on ? 'true' : 'false');
+        });
+        updateUI();
+      }
+
+      document.querySelectorAll('.qr-box').forEach(function (el) {
+        const url = el.getAttribute('data-qr-url') || 'https://regulens-cloud.github.io/';
+        try {
+          if (typeof window.qrcode === 'function') {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            const n = qr.getModuleCount(), m = 2, tot = n + m * 2, rects = [];
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (qr.isDark(r, c)) rects.push('<rect x="' + (c + m) + '" y="' + (r + m) + '" width="1" height="1"/>');
+              }
+            }
+            el.innerHTML = '<svg viewBox="0 0 ' + tot + ' ' + tot + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="' + tot + '" height="' + tot + '" fill="#FFFFFF"/><g fill="#121211">' + rects.join('') + '</g></svg>';
+          }
+        } catch (_) {}
+      });
+
+      slots.forEach(function (sl, idx) {
+        sl.addEventListener('click', function () { if (isBoard) goToSlide(idx, true); });
+      });
+      prevBtn.addEventListener('click', function () { if (isBoard) { goToSlide(0, true); return; } goToSlide(currentIndex - 1, true); });
+      nextBtn.addEventListener('click', function () { if (isBoard) { goToSlide(0, true); return; } goToSlide(currentIndex + 1, true); });
+      boardBtn.addEventListener('click', function () { if (isEdit) setEditMode(false); isBoard = !isBoard; updateUI(); });
+      trimBtn.addEventListener('click', function () { isTrimmed = !isTrimmed; updateUI(); });
+      editBtn.addEventListener('click', function () { setEditMode(!isEdit); });
+      printBtn.addEventListener('click', function () { if (isEdit) setEditMode(false); window.print(); });
+
+      downloadBtn.addEventListener('click', function () {
+        if (isEdit) setEditMode(false);
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelector('body').className = 'board-mode trimmed-mode';
+        clone.querySelectorAll('[contenteditable]').forEach(function (el) { el.removeAttribute('contenteditable'); });
+        const w = clone.querySelector('#boardFrameWrap');
+        if (w) w.removeAttribute('style');
+        clone.querySelectorAll('section.slide').forEach(function (s, i) { s.classList.toggle('is-active', i === 0); });
+        clone.querySelectorAll('.poster-slide-slot').forEach(function (sl, i) { sl.classList.toggle('is-active', i === 0); });
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ReguLens_Cloud_15Slide_Poster_Gallery.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('Saved ReguLens_Cloud_15Slide_Poster_Gallery.html');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (isEdit) { if (e.key === 'Escape') setEditMode(false); return; }
+        if (e.key === 'b' || e.key === 'B' || e.key === 'g' || e.key === 'G') { e.preventDefault(); isBoard = !isBoard; updateUI(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); if (isBoard) { goToSlide(0, true); return; } goToSlide(currentIndex + 1, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); if (isBoard) { goToSlide(0, true); return; } goToSlide(currentIndex - 1, true); }
+      });
+
+      window.addEventListener('resize', scaleStage);
+      const hm = (window.location.hash || '').match(/slide-(\d+)/i);
+      const start = hm ? Math.max(0, Math.min(slides.length - 1, parseInt(hm[1], 10) - 1)) : 0;
+      if (isExport || hm) { goToSlide(start, true); } else { goToSlide(0, false); }
+    })();
+  </script>
+</body>
+</html>
